@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ლექტორის შეფასება · გამოყენებითი AI</title>
+  <meta name="description" content="გამოყენებითი AI-ის კურსის ლექტორის შეფასების კითხვარი. შევსებას 2–3 წუთი სჭირდება.">
+  <meta property="og:title" content="ლექტორის შეფასება · გამოყენებითი AI">
+  <meta property="og:description" content="შეაფასე ლექტორი — შევსებას 2–3 წუთი სჭირდება.">
+  <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B85C3E'/%3E%3Cpath d='M16 7.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L16 20.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true">
+    <div class="progress-inner">
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+      <span class="progress-text" id="progress-text">0 / 0</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="demo-banner" id="demo-banner" hidden>
+      <strong>დემო რეჟიმი.</strong> პასუხები ჯერ არსად იგზავნება.
+      გასაგზავნად <code>config.js</code>-ში მიუთითე <code>endpoint</code> (იხ. README.md).
+    </p>
+
+    <header class="hero">
+      <p class="kicker">გამოყენებითი AI, აგენტები და ინტელექტუალური სისტემები</p>
+      <h1>ლექტორის შეფასება</h1>
+      <p class="lede">
+        შენი გულწრფელი პასუხები დამეხმარება, რომ შემდეგი ნაკადისთვის კურსი უკეთესი გავხადო.
+      </p>
+      <ul class="meta">
+        <li>ლექტორი: <strong>ლუკა ბაბუნაძე</strong></li>
+        <li>2–3 წუთი</li>
+        <li>ელფოსტა არასავალდებულოა</li>
+      </ul>
+    </header>
+
+    <noscript>
+      <p class="noscript">კითხვარის შესავსებად ბრაუზერში JavaScript უნდა იყოს ჩართული.</p>
+    </noscript>
+
+    <form id="feedback-form" novalidate>
+      <ol class="questions" id="questions"></ol>
+
+      <div class="card q" id="q-email">
+        <label class="q-head" for="email">
+          <span class="q-text">ელფოსტა</span>
+          <span class="tag">არასავალდებულო</span>
+        </label>
+        <input type="email" id="email" name="email" data-column="ელფოსტა"
+               autocomplete="email" inputmode="email" maxlength="200"
+               placeholder="name@example.com" aria-describedby="email-hint email-err">
+        <p class="hint" id="email-hint">
+          მიუთითე მხოლოდ მაშინ, თუ გინდა, რომ პასუხი მოგწერო. თუ ცარიელს დატოვებ, შეფასება ანონიმური იქნება.
+        </p>
+        <p class="q-error" id="email-err">ელფოსტის ფორმატი არასწორია — შეასწორე ან დატოვე ცარიელი.</p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label>ვებსაიტი <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn" id="submit-btn">შეფასების გაგზავნა</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="privacy">
+          პასუხები ინახება ლექტორის პირად ცხრილში და გამოიყენება მხოლოდ კურსის გასაუმჯობესებლად.
+        </p>
+      </div>
+    </form>
+
+    <section class="card thanks" id="thanks" hidden aria-labelledby="thanks-title">
+      <div class="thanks-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="thanks-title" tabindex="-1">მადლობა!</h2>
+      <p id="thanks-text">შენი შეფასება მიღებულია. ძალიან მეხმარება.</p>
+      <p class="demo-note" id="thanks-demo" hidden>დემო რეჟიმი: პასუხები არსად გაიგზავნა (იხ. ბრაუზერის კონსოლი).</p>
+      <button type="button" class="btn btn-ghost" id="again-btn">ახალი შეფასების შევსება</button>
+    </section>
+  </main>
+
+  <footer class="footer">გამოყენებითი AI, აგენტები და ინტელექტუალური სისტემები · 2026</footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
