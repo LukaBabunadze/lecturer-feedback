@@ -14,7 +14,7 @@
   column — სვეტის სათაური Google ცხრილში.
 */
 window.FEEDBACK_CONFIG = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbzJRBqxCDyw5qdNOamwI-2WMf7y9eHOIp34BBhjUAzovxkiGW0z-e8m6UlTI8QEVIKEig/exec",
 
   storageKey: "lecturer-feedback-v1",
 
